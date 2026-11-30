@@ -52,18 +52,8 @@ jobs:
           index.write_text(content, encoding="utf-8")
           PYTHON
 
-      - name: Download Mermaid
-        run: |
-          mkdir -p docs/js
-          curl -fsSL \
-            https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js \
-            -o docs/js/mermaid.min.js
-
-          echo 'mermaid.initialize({startOnLoad: true, securityLevel: "strict"});' \
-            > docs/js/mermaid-init.js
-
       - name: Build HTML
-        run: mkdocs build
+        run: mkdocs build --clean
 
       - name: Upload HTML website
         uses: actions/upload-artifact@v4
