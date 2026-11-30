@@ -1,0 +1,40 @@
+name: Build HTML Documentation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: pip install mkdocs pymdown-extensions
+
+      - name: Prepare documentation
+        run: |
+          mkdir -p docs
+          cp *.md docs/
+
+      - name: Download Mermaid
+        run: |
+          mkdir -p docs/js
+          curl -fsSL \
+            https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js \
+            -o docs/js/mermaid.min.js
+
+          echo 'mermaid.initialize({startOnLoad: true, securityLevel: "strict"});' \
+            > docs/js/mermaid-init.js
+
+      - name: Build HTML
+        run: mkdocs build
+
+      - name: Upload HTML website
+        uses: actions/upload-artifact@v4
+        with:
+          name: cheatsheets-html
+          path: site/
