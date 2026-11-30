@@ -19,6 +19,38 @@ jobs:
         run: |
           mkdir -p docs
           cp *.md docs/
+          rm -f docs/README.md
+
+          python <<'PYTHON'
+          from pathlib import Path
+
+          docs = Path("docs")
+          links = []
+
+          for file in sorted(docs.glob("*.md")):
+              if file.name == "index.md":
+                  continue
+
+              title = file.stem.replace("-", " ").title()
+
+              for line in file.read_text(encoding="utf-8").splitlines():
+                  if line.startswith("# "):
+                      title = line[2:].strip()
+                      break
+
+              links.append(f"- [{title}]({file.name})")
+
+          index = docs / "index.md"
+
+          content = index.read_text(encoding="utf-8")
+
+          content = content.replace(
+              "<!-- CHEATSHEET_INDEX -->",
+              "\n".join(links)
+          )
+
+          index.write_text(content, encoding="utf-8")
+          PYTHON
 
       - name: Download Mermaid
         run: |
