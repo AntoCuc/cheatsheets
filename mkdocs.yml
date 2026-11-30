@@ -2,11 +2,14 @@ site_name: Technical Cheat Sheets
 
 use_directory_urls: false
 
-theme: mkdocs
+theme:
+  name: mkdocs
+  highlightjs: false
 
 markdown_extensions:
   - tables
   - toc
+  - pymdownx.highlight
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
