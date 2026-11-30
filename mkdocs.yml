@@ -6,6 +6,8 @@ theme:
   name: mkdocs
   highlightjs: false
 
+plugins: []
+
 markdown_extensions:
   - tables
   - toc
